@@ -1,0 +1,15 @@
+---
+data_disk: /dev/sdc
+mount_options: defaults
+
+partitions:
+  - number: 1
+    part_start: 1MiB
+    part_end: 4096MiB
+    fstype: xfs
+    mount_point: /part1
+  - number: 2
+    part_start: 4096MiB
+    part_end: 9216MiB
+    fstype: ext4
+    mount_point: /part2

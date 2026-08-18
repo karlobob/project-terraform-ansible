@@ -1,0 +1,32 @@
+---
+- name: Install Apache web server
+  ansible.builtin.dnf:
+    name: "{{ apache_package }}"
+    state: present
+  notify: start apache
+
+- name: Create HTML files on the automation server
+  ansible.builtin.copy:
+    content: "{{ item.fqdn }}\n"
+    dest: "{{ html_dir }}/{{ item.local_file }}"
+    mode: "0644"
+  loop: "{{ web_pages }}"
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Copy index.html to the matching node
+  ansible.builtin.copy:
+    src: "{{ html_dir }}/{{ item.local_file }}"
+    dest: "{{ apache_index_dest }}"
+    owner: apache
+    group: apache
+    mode: "{{ apache_index_mode }}"
+  loop: "{{ web_pages }}"
+  when: inventory_hostname == item.host
+  notify: start apache
+
+- name: Enable Apache web service to start on reboot
+  ansible.builtin.systemd:
+    name: "{{ apache_service }}"
+    enabled: true

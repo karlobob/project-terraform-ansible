@@ -1,0 +1,32 @@
+---
+- name: Create disk partitions
+  ansible.builtin.parted:
+    device: "{{ data_disk }}"
+    label: gpt
+    number: "{{ item.number }}"
+    part_start: "{{ item.part_start }}"
+    part_end: "{{ item.part_end }}"
+    state: present
+  loop: "{{ partitions }}"
+
+- name: Create filesystems on partitions
+  ansible.builtin.filesystem:
+    fstype: "{{ item.fstype }}"
+    dev: "{{ data_disk }}{{ item.number }}"
+  loop: "{{ partitions }}"
+
+- name: Create mount point directories
+  ansible.builtin.file:
+    path: "{{ item.mount_point }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ partitions }}"
+
+- name: Mount partitions persistently
+  ansible.builtin.mount:
+    path: "{{ item.mount_point }}"
+    src: "{{ data_disk }}{{ item.number }}"
+    fstype: "{{ item.fstype }}"
+    opts: "{{ mount_options }}"
+    state: mounted
+  loop: "{{ partitions }}"

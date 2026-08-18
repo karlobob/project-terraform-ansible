@@ -1,0 +1,11 @@
+---
+- name: Phase 1 - configure all Linux nodes
+  hosts: linux
+  become: true
+  gather_facts: false
+
+  roles:
+    - profile-n01760616
+    - user-n01760616
+    - datadisk-n01760616
+    - webserver-n01760616

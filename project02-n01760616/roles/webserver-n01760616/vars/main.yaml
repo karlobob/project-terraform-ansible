@@ -1,0 +1,17 @@
+---
+apache_package: httpd
+apache_service: httpd
+apache_index_dest: /var/www/html/index.html
+apache_index_mode: "0444"
+html_dir: "{{ playbook_dir }}"
+
+web_pages:
+  - host: ansible-u-vm1
+    local_file: vm1.html
+    fqdn: n01760616-u-vm1.canadacentral.cloudapp.azure.com
+  - host: ansible-u-vm2
+    local_file: vm2.html
+    fqdn: n01760616-u-vm2.canadacentral.cloudapp.azure.com
+  - host: ansible-u-vm3
+    local_file: vm3.html
+    fqdn: n01760616-u-vm3.canadacentral.cloudapp.azure.com

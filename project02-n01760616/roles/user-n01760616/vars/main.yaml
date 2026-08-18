@@ -1,0 +1,14 @@
+---
+admin_group: cloudadmins
+user_accounts:
+  - user100
+  - user200
+  - user300
+user_groups:
+  - cloudadmins
+  - wheel
+ssh_key_type: rsa
+ssh_key_bits: 2048
+key_fetch_host: ansible-u-vm1
+key_fetch_user: user100
+local_key_dir: "{{ playbook_dir }}/keys"

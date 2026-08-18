@@ -1,0 +1,19 @@
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.backup
+**/.terraform.lock.hcl
+crash.log
+
+# Secrets and keys
+project02-n01760616/keys/
+**/*id_rsa
+project02-n01760616/hosts
+
+# Ansible generated
+*.retry
+project02-n01760616/vm*.html
+
+# OS
+.DS_Store
+Thumbs.db

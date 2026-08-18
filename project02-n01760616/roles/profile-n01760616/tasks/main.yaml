@@ -1,0 +1,14 @@
+---
+- name: Append comment line to /etc/profile
+  ansible.builtin.lineinfile:
+    path: /etc/profile
+    line: "#Test block added by Ansible……n01760616 "
+    insertafter: EOF
+    state: present
+
+- name: Append TMOUT export to /etc/profile
+  ansible.builtin.lineinfile:
+    path: /etc/profile
+    line: "export  TMOUT=1500"
+    insertafter: "#Test block added by Ansible……n01760616 "
+    state: present

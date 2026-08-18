@@ -1,0 +1,5 @@
+---
+- name: start apache
+  ansible.builtin.systemd:
+    name: "{{ apache_service }}"
+    state: started
